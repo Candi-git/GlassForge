@@ -41,7 +41,7 @@ namespace GlassForge
     public static class Agent
     {
         private const string PipeName = "GlassForgeAgent-v3";
-        private const string Version = "1.0.0";
+        private const string Version = "1.0.1";
         private static bool _started;
         private static volatile bool _connected;
         private static volatile bool _stopping;

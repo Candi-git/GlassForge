@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 APP_NAME = "GlassForge"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 APP_CODENAME = "Liquid"
 APP_ID = "glassforge"
 
@@ -13,6 +13,9 @@ APP_ID = "glassforge"
 # ============================================================
 GITHUB_REPO = "Candi-git/GlassForge"
 RELEASE_API = "https://api.github.com/repos/{repo}/releases/latest"
+LANZOU_LATEST_URL = "https://wwaul.lanzout.com/b01jtnadeb"
+LANZOU_HISTORY_URL = "https://wwaul.lanzout.com/b01jtppxyd"
+LANZOU_PASSWORD = "1234"
 
 DEFAULT_SAVE_DIR = str(
     Path(os.environ.get("USERPROFILE") or str(Path.home()))

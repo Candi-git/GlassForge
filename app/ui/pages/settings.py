@@ -9,7 +9,8 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushB
 from ..widgets import Card, PageHeader, Toggle, toast
 from ..sidebar import SubSidebar
 from ..transitions import switch_page
-from ...config import APP_NAME, APP_VERSION, GITHUB_REPO, DEFAULT_SAVE_DIR
+from ...config import (APP_NAME, APP_VERSION, GITHUB_REPO, DEFAULT_SAVE_DIR,
+                       LANZOU_LATEST_URL, LANZOU_HISTORY_URL, LANZOU_PASSWORD)
 from ...core.updater import check_update
 from ...core.saves import SaveManager
 from ..theme import ACCENTS
@@ -270,7 +271,44 @@ class GeneralPane(QWidget):
         self.status.setWordWrap(True)
         update_card.body().addWidget(self.status)
         outer.addWidget(update_card)
+
+        download_card = Card(theme, "蓝奏云下载")
+        downloads = (("最新版本", f"v{APP_VERSION}", LANZOU_LATEST_URL),
+                     ("历史版本", "", LANZOU_HISTORY_URL))
+        for title, version, url in downloads:
+            drow = QHBoxLayout()
+            drow.setSpacing(12)
+            info = QVBoxLayout()
+            info.setSpacing(2)
+            name = QLabel(f"{title} {version}".strip())
+            name.setObjectName("RowTitle")
+            link = QLabel(url)
+            link.setObjectName("RowDesc")
+            link.setTextInteractionFlags(Qt.TextSelectableByMouse)
+            link.setToolTip(url)
+            info.addWidget(name)
+            info.addWidget(link)
+            drow.addLayout(info, 1)
+            password = QLabel(f"密码：{LANZOU_PASSWORD}")
+            password.setObjectName("Muted")
+            password.setTextInteractionFlags(Qt.TextSelectableByMouse)
+            drow.addWidget(password)
+            open_btn = QPushButton("打开下载页")
+            open_btn.setAccessibleName(f"打开{title}下载页")
+            open_btn.setToolTip(f"在浏览器中打开{title}下载链接")
+            open_btn.clicked.connect(lambda _=False, link=url: self._open_download(link))
+            drow.addWidget(open_btn)
+            download_card.body().addLayout(drow)
+        note = QLabel("链接和密码均可在浏览器中使用；历史版本按需下载。")
+        note.setObjectName("Muted")
+        note.setWordWrap(True)
+        download_card.body().addWidget(note)
+        outer.addWidget(download_card)
         outer.addStretch(1)
+
+    def _open_download(self, url):
+        if not QDesktopServices.openUrl(QUrl(url)):
+            toast(self, "无法打开浏览器，请手动复制下载链接")
 
     def _browse(self):
         d = QFileDialog.getExistingDirectory(self, "选择存档目录", self.path.text())

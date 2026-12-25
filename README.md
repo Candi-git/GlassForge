@@ -1,9 +1,9 @@
 # GlassForge 程序梗概
 
 > 面向《Scam Center Simulator: UnderKingdom》（诈骗园区模拟器）的 Windows 本地修改器。
-> 版本：v1.0.0（代号 Liquid）  
+> 版本：v1.0.1（代号 Liquid）  
 > 运行库：Python + PySide6（Qt 6）  
-> 文档更新时间：2026-12-20
+> 文档更新时间：2026-12-25
 
 ## 1. 项目定位
 
@@ -288,6 +288,10 @@ UnlockMission():
   - 存档目录修改与浏览
   - 启动时检查更新开关
   - 手动检查更新与状态显示
+  - 蓝奏云下载：
+    - 最新版本：<https://wwaul.lanzout.com/b01jtnadeb>，密码 `1234`
+    - 历史版本：<https://wwaul.lanzout.com/b01jtppxyd>，密码 `1234`
+    - 可点击“打开下载页”在浏览器中访问，链接与密码支持选中复制
 - **关于**
   - 名称、版本、代号、简介
   - 更新源 GitHub 仓库链接
